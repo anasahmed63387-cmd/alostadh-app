@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102b46">
+    <meta name="description" content="الأستاذ - دروس قدرات أونلاين تناسب صفك الدراسي.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <title>الأستاذ | دروس قدرات أونلاين</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #f3f6f8;
+        color: #172b3a;
+        font-synthesis: none;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 85% 0, #e1f4ef 0, transparent 36rem),
+          #f3f6f8;
+      }
+
+      header {
+        background: #102b46;
+        color: white;
+        padding: 1.15rem max(1.25rem, calc((100% - 58rem) / 2));
+      }
+
+      .brand { display: flex; align-items: center; gap: .75rem; }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 2.7rem;
+        height: 2.7rem;
+        border-radius: .9rem;
+        background: #b7ead8;
+        color: #102b46;
+        font-size: 1.4rem;
+        font-weight: 800;
+      }
+      .brand-name { font-weight: 800; font-size: 1.3rem; }
+      .brand-subtitle { color: #c4d2dc; font-size: .85rem; }
+
+      main {
+        width: min(100% - 2rem, 58rem);
+        margin: 2.4rem auto;
+      }
+
+      .hero {
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border-radius: 1.5rem;
+        background: #fff;
+        box-shadow: 0 1rem 2.5rem #102b4610;
+      }
+
+      .eyebrow {
+        margin: 0 0 .65rem;
+        color: #26765f;
+        font-weight: 700;
+        font-size: .9rem;
+      }
+
+      h1 {
+        margin: 0;
+        color: #102b46;
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        line-height: 1.25;
+      }
+
+      .intro {
+        max-width: 39rem;
+        margin: 1rem 0 1.8rem;
+        color: #526371;
+        line-height: 1.9;
+      }
+
+      .price {
+        display: inline-flex;
+        align-items: baseline;
+        gap: .45rem;
+        padding: .65rem 1rem;
+        border: 1px solid #c8e9dc;
+        border-radius: 1rem;
+        background: #effaf5;
+        color: #145941;
+      }
+      .price strong { font-size: 1.6rem; }
+
+      .planner {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .field {
+        display: grid;
+        gap: .5rem;
+        font-weight: 700;
+      }
+
+      select, input {
+        width: 100%;
+        min-height: 3rem;
+        padding: .65rem .8rem;
+        border: 1px solid #cbd6de;
+        border-radius: .75rem;
+        background: #fff;
+        color: #172b3a;
+        font: inherit;
+      }
+
+      select:focus, input:focus {
+        outline: 3px solid #b7ead8;
+        border-color: #26765f;
+      }
+
+      .total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding: 1rem 1.1rem;
+        border-radius: .9rem;
+        background: #102b46;
+        color: #fff;
+      }
+      .total-label { color: #d3e2e8; }
+      .total strong { font-size: 1.5rem; white-space: nowrap; }
+
+      .booking-button {
+        width: 100%;
+        min-height: 3.2rem;
+        margin-top: 1rem;
+        border: 0;
+        border-radius: .8rem;
+        background: #26765f;
+        color: #fff;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      .booking-button:hover { background: #1d624e; }
+      .booking-button:focus-visible { outline: 3px solid #b7ead8; outline-offset: 3px; }
+
+      .confirmation {
+        margin: 1rem 0 0;
+        padding: 1rem;
+        border: 1px solid #c8e9dc;
+        border-radius: .9rem;
+        background: #effaf5;
+        color: #145941;
+        line-height: 1.7;
+      }
+
+      .notice {
+        margin: 1rem 0 0;
+        color: #62727e;
+        font-size: .9rem;
+        line-height: 1.7;
+      }
+
+      footer {
+        margin: 1.5rem 0;
+        color: #71808b;
+        font-size: .85rem;
+        text-align: center;
+      }
+
+      @media (max-width: 36rem) {
+        main { margin-top: 1.25rem; }
+        .planner { grid-template-columns: 1fr; }
+        .total { align-items: flex-start; flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-label="الأستاذ">
+        <div class="brand-mark" aria-hidden="true">أ</div>
+        <div>
+          <div class="brand-name">الأستاذ</div>
+          <div class="brand-subtitle">دروس قدرات أونلاين</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">استعد للقدرات على طريقتك</p>
+        <h1 id="page-title">درس يناسب صفك،<br>وسعر واضح من البداية.</h1>
+        <p class="intro">اختر صفك وعدد الدروس لتعرف التكلفة. سعر الدرس الواحد 50 ريالًا.</p>
+        <div class="price"><strong>50</strong><span>ريال للدرس الواحد</span></div>
+
+        <div class="planner">
+          <label class="field" for="grade">
+            الصف الدراسي
+            <select id="grade">
+              <option value="الأول الابتدائي">الأول الابتدائي</option>
+              <option value="الثاني الابتدائي">الثاني الابتدائي</option>
+              <option value="الثالث الابتدائي">الثالث الابتدائي</option>
+              <option value="الرابع الابتدائي">الرابع الابتدائي</option>
+              <option value="الخامس الابتدائي">الخامس الابتدائي</option>
+              <option value="السادس الابتدائي">السادس الابتدائي</option>
+              <option value="الأول المتوسط">الأول المتوسط</option>
+              <option value="الثاني المتوسط">الثاني المتوسط</option>
+              <option value="الثالث المتوسط">الثالث المتوسط</option>
+              <option value="الأول الثانوي">الأول الثانوي</option>
+              <option value="الثاني الثانوي">الثاني الثانوي</option>
+              <option value="الثالث الثانوي">الثالث الثانوي</option>
+            </select>
+          </label>
+          <label class="field" for="lessons">
+            عدد الدروس
+            <input id="lessons" type="number" min="1" max="40" value="1" inputmode="numeric">
+          </label>
+        </div>
+
+        <div class="total" aria-live="polite">
+          <span class="total-label" id="summary">درس واحد للصف الأول الثانوي</span>
+          <strong id="total">50 ريال</strong>
+        </div>
+        <button class="booking-button" id="book" type="button">تأكيد طلب الحجز</button>
+        <p class="confirmation" id="confirmation" role="status" hidden></p>
+        <p class="notice">سيظهر تأكيد الطلب على هذا الجهاز فقط؛ لن يُرسل للأستاذ ولن يُحفظ بعد إغلاق الصفحة.</p>
+      </section>
+      <footer>© الأستاذ — دروس قدرات أونلاين</footer>
+    </main>
+
+    <script>
+      const grade = document.querySelector("#grade");
+      const lessons = document.querySelector("#lessons");
+      const total = document.querySelector("#total");
+      const summary = document.querySelector("#summary");
+      const confirmation = document.querySelector("#confirmation");
+
+      function updatePrice() {
+        const count = Math.min(40, Math.max(1, Number.parseInt(lessons.value, 10) || 1));
+        lessons.value = String(count);
+        total.textContent = `${count * 50} ريال`;
+        summary.textContent = `${count} ${count === 1 ? "درس" : "دروس"} للصف ${grade.value}`;
+        confirmation.textContent = "";
+        confirmation.hidden = true;
+      }
+
+      grade.addEventListener("change", updatePrice);
+      lessons.addEventListener("change", updatePrice);
+      document.querySelector("#book").addEventListener("click", () => {
+        const count = Number.parseInt(lessons.value, 10);
+        confirmation.textContent = `تم تجهيز طلبك: ${count} ${count === 1 ? "درس" : "دروس"} للصف ${grade.value}، بإجمالي ${count * 50} ريال. تذكير: لم يُرسل الطلب للأستاذ.`;
+        confirmation.hidden = false;
+      });
+      updatePrice();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+            console.error("تعذر تفعيل العمل دون اتصال:", error);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
