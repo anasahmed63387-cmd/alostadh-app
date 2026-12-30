@@ -198,8 +198,8 @@
       <section class="hero" aria-labelledby="page-title">
         <p class="eyebrow">استعد للقدرات على طريقتك</p>
         <h1 id="page-title">درس يناسب صفك،<br>وسعر واضح من البداية.</h1>
-        <p class="intro">اختر صفك وعدد الدروس لتعرف التكلفة. سعر الدرس الواحد 50 ريالًا.</p>
-        <div class="price"><strong>50</strong><span>ريال للدرس الواحد</span></div>
+        <p class="intro">اختر صفك وعدد الدروس لتعرف التكلفة. أول درس مجاني، وبعده 50 ريالًا للدرس.</p>
+        <div class="price"><strong>الأول مجانًا</strong><span>ثم 50 ريالًا للدرس</span></div>
 
         <div class="planner">
           <label class="field" for="grade">
@@ -246,7 +246,7 @@
       function updatePrice() {
         const count = Math.min(40, Math.max(1, Number.parseInt(lessons.value, 10) || 1));
         lessons.value = String(count);
-        total.textContent = `${count * 50} ريال`;
+        total.textContent = `${Math.max(0, count - 1) * 50} ريال`;
         summary.textContent = `${count} ${count === 1 ? "درس" : "دروس"} للصف ${grade.value}`;
         confirmation.textContent = "";
         confirmation.hidden = true;
@@ -256,7 +256,7 @@
       lessons.addEventListener("change", updatePrice);
       document.querySelector("#book").addEventListener("click", () => {
         const count = Number.parseInt(lessons.value, 10);
-        confirmation.textContent = `تم تجهيز طلبك: ${count} ${count === 1 ? "درس" : "دروس"} للصف ${grade.value}، بإجمالي ${count * 50} ريال. تذكير: لم يُرسل الطلب للأستاذ.`;
+        confirmation.textContent = `تم تجهيز طلبك: ${count} ${count === 1 ? "درس" : "دروس"} للصف ${grade.value}، بإجمالي ${Math.max(0, count - 1) * 50} ريال (أول درس مجاني). تذكير: لم يُرسل الطلب للأستاذ.`;
         confirmation.hidden = false;
       });
       updatePrice();

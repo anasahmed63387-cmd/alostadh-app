@@ -22,6 +22,10 @@ private struct BookingView: View {
     ]
     private let lessonPrice = 50
 
+    private var totalPrice: Int {
+        max(0, lessonCount - 1) * lessonPrice
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -43,8 +47,8 @@ private struct BookingView: View {
                     .frame(maxWidth: .infinity, alignment: .trailing)
 
                     HStack(spacing: 8) {
-                        Text("ريال للدرس الواحد")
-                        Text("50")
+                        Text("ثم 50 ريالًا للدرس")
+                        Text("الأول مجانًا")
                             .font(.title2.bold())
                     }
                     .padding(.horizontal, 16)
@@ -80,7 +84,7 @@ private struct BookingView: View {
                         }
 
                         HStack {
-                            Text("\(lessonCount * lessonPrice) ريال")
+                            Text("\(totalPrice) ريال")
                                 .font(.title2.bold())
                                 .foregroundStyle(.white)
                             Spacer()
@@ -105,7 +109,7 @@ private struct BookingView: View {
                         .alert("تم تجهيز طلبك", isPresented: $showConfirmation) {
                             Button("حسنًا", role: .cancel) {}
                         } message: {
-                            Text("طلبك: \(lessonCount) درس للصف \(grade)، بإجمالي \(lessonCount * lessonPrice) ريال. لم يُرسل الطلب للأستاذ.")
+                            Text("طلبك: \(lessonCount) درس للصف \(grade)، بإجمالي \(totalPrice) ريال (أول درس مجاني). لم يُرسل الطلب للأستاذ.")
                         }
 
                         Text("سيظهر التأكيد داخل التطبيق فقط؛ لا يُرسل الطلب للأستاذ ولا يُحفظ بعد إغلاق التطبيق.")
