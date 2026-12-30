@@ -1,0 +1,19 @@
+{
+  "name": "الأستاذ | دروس قدرات أونلاين",
+  "short_name": "الأستاذ",
+  "description": "اختر صفك واحسب تكلفة دروس القدرات الأونلاين.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#102b46",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
